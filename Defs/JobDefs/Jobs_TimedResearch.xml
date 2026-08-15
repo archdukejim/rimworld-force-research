@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Custom forced-research job. driverClass points at our JobDriver (namespace-qualified).
+       casualInterruptible=false plus job.playerForced=true (set when the order is issued) keeps the
+       pawn at the bench through low-priority distractions, while still letting draft / mental break /
+       urgent needs cancel it - the vanilla interruption behaviour we want. -->
+  <JobDef>
+    <defName>ForcedResearchTimed</defName>
+    <driverClass>TimedResearch.JobDriver_ForcedResearchTimed</driverClass>
+    <reportString>researching (timed order).</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+</Defs>
