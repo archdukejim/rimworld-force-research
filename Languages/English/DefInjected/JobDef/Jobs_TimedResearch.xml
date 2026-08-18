@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JobDef.reportString is a Def field, so it is localized through DefInjected (not Keyed / .Translate).
+     This English file mirrors the value in Defs/JobDefs/Jobs_TimedResearch.xml and serves as the template
+     translators copy into Languages/<lang>/DefInjected/JobDef/ to translate the job's report line. -->
+<LanguageData>
+  <ForcedResearchTimed.reportString>researching (timed order).</ForcedResearchTimed.reportString>
+</LanguageData>

@@ -1,0 +1,33 @@
+[h1]Timed Research[/h1]
+
+Order a colonist to research for a [b]fixed stretch of time[/b] instead of the open-ended vanilla research job.
+
+[b]With a colonist selected, right-click a research bench and choose "Research here for 1 hour (forced)".[/b] The pawn walks to the bench, advances the current research project exactly like vanilla, and stops after a fixed amount of actual research work (default 2500 ticks = 1 in-game hour). When the timer runs out the job ends and the pawn returns to its normal work priorities.
+
+Perfect for topping off a project, squeezing research out of a spare pawn before a caravan leaves, or keeping a schedule without babysitting the vanilla open-ended job.
+
+[hr][/hr]
+[h1]Behavior[/h1]
+[list]
+[*][b]Normal rate.[/b] The order advances the current project at the standard rate — it never speeds up or slows down research. It only controls [i]how long[/i] the pawn stays at the bench.
+[*][b]Interruptions cancel — no resume.[/b] Draft, a mental break, or an urgent need ends the order exactly like interrupting any other job. There is no resume; the order simply ends.
+[*][b]Finishing ends it cleanly.[/b] If the current project completes before the timer, the job just ends. It never rolls over to a different project.
+[*][b]Save/load keeps progress.[/b] The accumulated timer is saved, so a plain save/reload mid-order does not reset progress.
+[/list]
+
+[h1]Setting[/h1]
+[list]
+[*][b]Order duration[/b], in ticks of actual research work. Default 2500 (one in-game hour). Adjustable from 0.1 to 6 hours in Mod Settings.
+[/list]
+
+[h1]Compatibility & saves[/h1]
+[list]
+[*][b]No Harmony.[/b] Behavior is wired through a custom JobDef + JobDriver and an auto-collected FloatMenuOptionProvider — the mod patches nothing.
+[*][b]Custom JobDef.[/b] If a colonist is mid-order when you save, that save references the job. Keep the mod loaded until no colonist is running a timed-research order (or the save will drop the active job on load).
+[*]Safe to add to an existing save; removing it only affects colonists currently running the order.
+[*][b]Versions:[/b] RimWorld 1.5 and 1.6.
+[/list]
+
+[hr][/hr]
+Source & issues: [url=https://github.com/archdukejim/rimworld-force-research]GitHub[/url]
+License: MIT

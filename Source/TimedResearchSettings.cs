@@ -21,9 +21,11 @@ namespace TimedResearch
             if (Mathf.Approximately(hours, Mathf.Round(hours)))
             {
                 int h = Mathf.RoundToInt(hours);
-                return h == 1 ? "1 hour" : h + " hours";
+                return h == 1
+                    ? "TimedResearch.Duration.OneHour".Translate().Resolve()
+                    : "TimedResearch.Duration.Hours".Translate(h).Resolve();
             }
-            return hours.ToString("0.#") + " hours";
+            return "TimedResearch.Duration.Hours".Translate(hours.ToString("0.#")).Resolve();
         }
 
         public override void ExposeData()
