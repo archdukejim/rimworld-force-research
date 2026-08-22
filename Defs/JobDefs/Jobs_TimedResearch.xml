@@ -13,4 +13,25 @@
     <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
   </JobDef>
 
+  <!-- Same driver, different stop condition: grinds on the current project until it completes; only
+       genuinely forced needs (urgent hunger / very tired) end it early, plus draft and mental breaks.
+       The driver selects its stop mode from job.def, so all three orders share one JobDriver class. -->
+  <JobDef>
+    <defName>ForcedResearchUntilProjectDone</defName>
+    <driverClass>TimedResearch.JobDriver_ForcedResearchTimed</driverClass>
+    <reportString>researching (until the project is done).</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- Same driver: yields politely - stops as soon as the pawn would normally do something else
+       (hungry, tired, recreation low, or the timetable turns to recreation / sleep / meditate). -->
+  <JobDef>
+    <defName>ForcedResearchUntilNeed</defName>
+    <driverClass>TimedResearch.JobDriver_ForcedResearchTimed</driverClass>
+    <reportString>researching (until a break is due).</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
 </Defs>

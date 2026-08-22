@@ -1,8 +1,14 @@
 [h1]Timed Research[/h1]
 
-Order a colonist to research for a [b]fixed stretch of time[/b] instead of the open-ended vanilla research job.
+Order a colonist to research with a [b]definite stop condition[/b] instead of the open-ended vanilla research job.
 
-[b]With a colonist selected, right-click a research bench and choose "Research here for 1 hour (forced)".[/b] The pawn walks to the bench, advances the current research project exactly like vanilla, and stops after a fixed amount of actual research work (default 2500 ticks = 1 in-game hour). When the timer runs out the job ends and the pawn returns to its normal work priorities.
+[b]With a colonist selected, right-click a research bench and choose "Research here (forced)…"[/b], then pick how the order should end:
+[list]
+[*][b]For a set time[/b] — a fixed amount of actual research work (default 2500 ticks = 1 in-game hour, adjustable in settings).
+[*][b]Until this project is done[/b] — grind on the current project until it finishes; the pawn only quits early when genuinely forced off (urgent hunger, must-sleep tiredness, a mental break, or a draft).
+[*][b]Until a need or the schedule calls[/b] — research politely: the pawn stops as soon as it would normally do something else (gets hungry or tired, recreation runs low, or the schedule turns to recreation/sleep) and returns to its routine.
+[/list]
+The pawn walks to the bench, advances the current project exactly like vanilla, and returns to its normal work priorities once the chosen condition is met.
 
 Perfect for topping off a project, squeezing research out of a spare pawn before a caravan leaves, or keeping a schedule without babysitting the vanilla open-ended job.
 
@@ -15,9 +21,12 @@ Perfect for topping off a project, squeezing research out of a spare pawn before
 [*][b]Save/load keeps progress.[/b] The accumulated timer is saved, so a plain save/reload mid-order does not reset progress.
 [/list]
 
-[h1]Setting[/h1]
+[h1]Settings[/h1]
+Every stop threshold is configurable in Mod Settings (the defaults match the descriptions above):
 [list]
-[*][b]Order duration[/b], in ticks of actual research work. Default 2500 (one in-game hour). Adjustable from 0.1 to 6 hours in Mod Settings.
+[*][b]Order duration[/b] for the timed order, in ticks of actual research work. Default 2500 (one in-game hour), adjustable from 0.1 to 6 hours.
+[*][b]"Until this project is done" thresholds[/b] — how hungry / tired the pawn must get before it gives up (or Never, to truly grind).
+[*][b]"Until a need or the schedule calls" thresholds[/b] — the hunger, tiredness, and recreation levels that make it yield, plus whether to respect scheduled recreation/sleep time.
 [/list]
 
 [h1]Compatibility & saves[/h1]

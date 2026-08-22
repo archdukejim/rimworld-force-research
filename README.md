@@ -20,22 +20,37 @@ only thing the order controls is *how long* the pawn stays at the bench.
 
 1. Select a colonist.
 2. Right-click a research bench.
-3. Choose **"Research here for 1 hour (forced)"** (the duration reflects your setting).
+3. Choose **"Research here (forced)…"** and pick a stop condition:
+   - **For 1 hour** — the fixed-time order (duration reflects your setting).
+   - **Until this project is done** — *grind* on the current project until it finishes. The pawn only
+     quits early when genuinely forced off: urgent hunger, must-sleep tiredness, a mental break, or you
+     draft them.
+   - **Until a need or the schedule calls** — research *politely*. The pawn stops the moment it would
+     normally do something else — it gets hungry or tired, its recreation runs low, or its timetable
+     turns to recreation / sleep / meditate — then goes back to its normal routine.
 
-The pawn walks to the bench, advances the current research project, and stops after the configured
-amount of research work. The progress bar tracks the timer, not the project percentage.
+The pawn walks to the bench and advances the current research project until the chosen stop
+condition is met, then returns to normal priorities. The progress bar shows time elapsed (timed
+mode) or the current project's completion (the two open-ended modes).
 
-If the option is greyed out, the label says why — no research project selected, the pawn can't do
+If the order is greyed out, the label says why — no research project selected, the pawn can't do
 research, the bench can't research the current project, or the bench is unreachable/unreservable.
 
-## Setting
+## Settings
 
-**Mod Settings → Timed Research → Order duration.** Measured in ticks of *actual research work
-performed*.
+**Mod Settings → Timed Research.** Every stop threshold is configurable; the defaults reproduce the
+behavior described above.
 
-- Default: **2500 ticks = 1 in-game hour** (RimWorld runs 60000 ticks/day ÷ 24 = 2500 ticks/hour on
-  both 1.5 and 1.6).
-- Slider range: 250–15000 ticks (0.1–6 hours), snapped to 250-tick steps.
+- **"For a set time" — order duration.** In ticks of *actual research work performed*. Default
+  **2500 ticks = 1 in-game hour** (RimWorld runs 60000 ticks/day ÷ 24 = 2500 ticks/hour on 1.5/1.6).
+  Slider range 250–15000 ticks (0.1–6 hours), snapped to 250-tick steps.
+- **"Until this project is done" thresholds.** How hungry / tired the pawn must get before this
+  otherwise-relentless order gives up (default *Urgently hungry* / *Very tired*). Each can be set to
+  *Never* to grind through it entirely.
+- **"Until a need or the schedule calls" thresholds.** The hunger, tiredness, and recreation levels at
+  which the polite order yields (default *Hungry* / *Tired* / recreation *Low*), plus a toggle for
+  whether it also stops when the timetable turns to recreation / sleep / meditate (default on). Any
+  need rule can be set to *Never*.
 
 ## Behavior notes
 

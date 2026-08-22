@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Float-menu option (right-click a research bench with a colonist selected). {0} is the duration
-       label, e.g. "1 hour". Disabled variants append ": <reason>" to this label. -->
-  <TimedResearch.FloatMenu.Label>Research here for {0} (forced)</TimedResearch.FloatMenu.Label>
+  <!-- Float-menu submenu (right-click a research bench with a colonist selected). The parent opens a
+       list of stop-condition modes; when the order is unavailable the parent instead shows ": <reason>". -->
+  <TimedResearch.FloatMenu.Submenu>Research here (forced)…</TimedResearch.FloatMenu.Submenu>
+  <TimedResearch.FloatMenu.ModeTimed>For {0}</TimedResearch.FloatMenu.ModeTimed>
+  <TimedResearch.FloatMenu.ModeUntilProjectDone>Until this project is done</TimedResearch.FloatMenu.ModeUntilProjectDone>
+  <TimedResearch.FloatMenu.ModeUntilNeed>Until a need or the schedule calls</TimedResearch.FloatMenu.ModeUntilNeed>
   <TimedResearch.FloatMenu.CannotResearch>{0} cannot do research</TimedResearch.FloatMenu.CannotResearch>
   <TimedResearch.FloatMenu.NoProject>no research project selected</TimedResearch.FloatMenu.NoProject>
   <TimedResearch.FloatMenu.BenchCannotResearch>this bench cannot research the current project</TimedResearch.FloatMenu.BenchCannotResearch>
@@ -16,7 +19,26 @@
 
   <!-- Mod settings screen. -->
   <TimedResearch.Settings.Category>Timed Research</TimedResearch.Settings.Category>
+  <TimedResearch.Settings.SectionTimed>"For a set time" order</TimedResearch.Settings.SectionTimed>
   <TimedResearch.Settings.DurationLine>Order duration: {0}   ({1} ticks)</TimedResearch.Settings.DurationLine>
   <TimedResearch.Settings.DurationDesc>A colonist told to "research here" stops after this many ticks of actual research work and returns to normal priorities. 2500 ticks = 1 in-game hour on 1.5/1.6.</TimedResearch.Settings.DurationDesc>
+  <TimedResearch.Settings.SectionGrind>"Until this project is done" order — only stop when forced off</TimedResearch.Settings.SectionGrind>
+  <TimedResearch.Settings.SectionPolite>"Until a need or the schedule calls" order — stop at the first sign a break is due</TimedResearch.Settings.SectionPolite>
+  <TimedResearch.Settings.StopWhenHungry>Stop when hunger reaches</TimedResearch.Settings.StopWhenHungry>
+  <TimedResearch.Settings.StopWhenTired>Stop when tiredness reaches</TimedResearch.Settings.StopWhenTired>
+  <TimedResearch.Settings.StopWhenRecLow>Stop when recreation drops to</TimedResearch.Settings.StopWhenRecLow>
+  <TimedResearch.Settings.RespectSchedule>Also stop when the schedule turns to recreation, sleep, or meditate</TimedResearch.Settings.RespectSchedule>
+
+  <!-- Threshold dropdown values (enum value names double as the key suffix). -->
+  <TimedResearch.Threshold.Never>Never</TimedResearch.Threshold.Never>
+  <TimedResearch.Threshold.Hungry>Hungry</TimedResearch.Threshold.Hungry>
+  <TimedResearch.Threshold.UrgentlyHungry>Urgently hungry</TimedResearch.Threshold.UrgentlyHungry>
+  <TimedResearch.Threshold.Starving>Starving</TimedResearch.Threshold.Starving>
+  <TimedResearch.Threshold.Tired>Tired</TimedResearch.Threshold.Tired>
+  <TimedResearch.Threshold.VeryTired>Very tired</TimedResearch.Threshold.VeryTired>
+  <TimedResearch.Threshold.Exhausted>Exhausted</TimedResearch.Threshold.Exhausted>
+  <TimedResearch.Threshold.Empty>Empty</TimedResearch.Threshold.Empty>
+  <TimedResearch.Threshold.VeryLow>Very low</TimedResearch.Threshold.VeryLow>
+  <TimedResearch.Threshold.Low>Low</TimedResearch.Threshold.Low>
 
 </LanguageData>

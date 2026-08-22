@@ -9,5 +9,7 @@ namespace TimedResearch
     {
         // Populated by the game at startup via the [DefOf] attribute.
         public static JobDef ForcedResearchTimed;
+        public static JobDef ForcedResearchUntilProjectDone;
+        public static JobDef ForcedResearchUntilNeed;
     }
 }
