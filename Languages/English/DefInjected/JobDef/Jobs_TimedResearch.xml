@@ -4,4 +4,6 @@
      translators copy into Languages/<lang>/DefInjected/JobDef/ to translate the job's report line. -->
 <LanguageData>
   <ForcedResearchTimed.reportString>researching (timed order).</ForcedResearchTimed.reportString>
+  <ForcedResearchUntilProjectDone.reportString>researching (until the project is done).</ForcedResearchUntilProjectDone.reportString>
+  <ForcedResearchUntilNeed.reportString>researching (until a break is due).</ForcedResearchUntilNeed.reportString>
 </LanguageData>

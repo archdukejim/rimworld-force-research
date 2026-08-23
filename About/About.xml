@@ -8,17 +8,25 @@
     <li>1.5</li>
     <li>1.6</li>
   </supportedVersions>
-  <description>Order a colonist to research for a fixed stretch of time instead of the open-ended vanilla research job.
+  <description>Order a colonist to research with a definite stop condition instead of the open-ended vanilla research job.
 
-With a colonist selected, right-click a research bench and choose "Research here for 1 hour (forced)". The pawn walks to the bench, advances the current project exactly like vanilla research, and stops after a fixed amount of actual research work (default 2500 ticks = 1 in-game hour). When the timer runs out the job ends and the pawn returns to its normal work priorities.
+With a colonist selected, right-click a research bench and choose "Research here (forced)...", then pick how the order should end:
+  - For a set time - a fixed amount of actual research work (default 2500 ticks = 1 in-game hour, adjustable in settings).
+  - Until this project is done - grind on the current project until it finishes; the pawn only quits early when forced off (urgent hunger, must-sleep tiredness, a mental break, or a draft).
+  - Until a need or the schedule calls - research politely: the pawn stops as soon as it would normally do something else (gets hungry or tired, recreation runs low, or the schedule turns to recreation/sleep) and returns to its routine.
+
+The pawn walks to the bench, advances the current project exactly like vanilla research, and returns to its normal work priorities once the chosen condition is met.
 
 --- BEHAVIOR ---
   - The order advances the current research project at the normal rate (it does not speed research up or slow it down).
-  - Draft, a mental break, or an urgent need cancels the order, exactly like interrupting any other job. There is no resume: the order simply ends. (A plain save/reload mid-hour does keep the progress made so far.)
-  - If the current project finishes before the timer, the job just ends. It never rolls over to a different project.
+  - Draft, a mental break, or an urgent need cancels the order, exactly like interrupting any other job. There is no resume: the order simply ends. (A plain save/reload mid-order does keep the progress made so far.)
+  - If the current project finishes before the order's stop condition, the job just ends. It never rolls over to a different project.
 
 --- SETTINGS ---
-  - Order duration, in ticks of actual research work. Default 2500 (one in-game hour).
+Every stop threshold is configurable in Mod Settings (defaults match the descriptions above):
+  - Order duration for the timed mode, in ticks of actual research work. Default 2500 (one in-game hour).
+  - "Until this project is done" hunger/tiredness cutoffs (default Urgently hungry / Very tired, or Never to grind through).
+  - "Until a need or the schedule calls" hunger/tiredness/recreation cutoffs and whether to respect scheduled recreation/sleep time.
 
 --- COMPATIBILITY / SAVES ---
 This mod adds a custom JobDef (ForcedResearchTimed). If a colonist is mid-order when you save, that save references the job. Keep the mod loaded until no colonist is running a timed-research order (or the save will drop the active job on load). Safe to add to an existing save; removing it only affects colonists currently running the order.</description>

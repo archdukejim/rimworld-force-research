@@ -28,14 +28,14 @@ namespace TimedResearch
             if (pawn == null || pawn.Drafted)
                 yield break;
 
-            string label = "TimedResearch.FloatMenu.Label".Translate(
-                TimedResearchSettings.DurationLabel(TimedResearchMod.Settings.DurationTicks));
+            // Parent label for the submenu that lists the stop-condition modes.
+            string parentLabel = "TimedResearch.FloatMenu.Submenu".Translate();
 
             // Capability: the pawn must be able to do research work at all.
             if (pawn.WorkTypeIsDisabled(WorkTypeDefOf.Research))
             {
                 yield return new FloatMenuOption(
-                    label + ": " + "TimedResearch.FloatMenu.CannotResearch".Translate(pawn.LabelShort), null);
+                    parentLabel + ": " + "TimedResearch.FloatMenu.CannotResearch".Translate(pawn.LabelShort), null);
                 yield break;
             }
 
@@ -44,7 +44,7 @@ namespace TimedResearch
             if (project == null)
             {
                 yield return new FloatMenuOption(
-                    label + ": " + "TimedResearch.FloatMenu.NoProject".Translate(), null);
+                    parentLabel + ": " + "TimedResearch.FloatMenu.NoProject".Translate(), null);
                 yield break;
             }
 
@@ -53,7 +53,7 @@ namespace TimedResearch
             if (!project.CanBeResearchedAt(bench, false))
             {
                 yield return new FloatMenuOption(
-                    label + ": " + "TimedResearch.FloatMenu.BenchCannotResearch".Translate(), null);
+                    parentLabel + ": " + "TimedResearch.FloatMenu.BenchCannotResearch".Translate(), null);
                 yield break;
             }
 
@@ -61,19 +61,38 @@ namespace TimedResearch
             if (!pawn.CanReserveAndReach(bench, PathEndMode.InteractionCell, Danger.Some))
             {
                 yield return new FloatMenuOption(
-                    label + ": " + "TimedResearch.FloatMenu.Unreachable".Translate(), null);
+                    parentLabel + ": " + "TimedResearch.FloatMenu.Unreachable".Translate(), null);
                 yield break;
             }
 
+            // All gates pass: offer a submenu with one option per stop-condition mode.
+            string timedLabel = "TimedResearch.FloatMenu.ModeTimed".Translate(
+                TimedResearchSettings.DurationLabel(TimedResearchMod.Settings.DurationTicks));
+
+            List<FloatMenuOption> modes = new List<FloatMenuOption>
+            {
+                ModeOption(timedLabel, TimedResearchJobDefOf.ForcedResearchTimed, pawn, bench),
+                ModeOption("TimedResearch.FloatMenu.ModeUntilProjectDone".Translate(),
+                    TimedResearchJobDefOf.ForcedResearchUntilProjectDone, pawn, bench),
+                ModeOption("TimedResearch.FloatMenu.ModeUntilNeed".Translate(),
+                    TimedResearchJobDefOf.ForcedResearchUntilNeed, pawn, bench),
+            };
+
+            yield return new FloatMenuOption(parentLabel, () => Find.WindowStack.Add(new FloatMenu(modes)));
+        }
+
+        // Builds one stop-mode entry for the submenu: issues the matching forced-research order.
+        private static FloatMenuOption ModeOption(string label, JobDef jobDef, Pawn pawn, Building_ResearchBench bench)
+        {
             Action action = delegate
             {
-                Job job = JobMaker.MakeJob(TimedResearchJobDefOf.ForcedResearchTimed, bench);
+                Job job = JobMaker.MakeJob(jobDef, bench);
                 // Forced player order: survives casual distractions but still cancels on draft, mental
                 // break, or an urgent need - exactly the interruption behavior in the spec.
                 job.playerForced = true;
                 pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             };
-            yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(label, action), pawn, bench);
+            return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(label, action), pawn, bench);
         }
     }
 }
