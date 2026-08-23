@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Float-menu option (right-click a research bench with a colonist selected). {0} is the duration
+       label, e.g. "1 hour". Disabled variants append ": <reason>" to this label. -->
+  <TimedResearch.FloatMenu.Label>Research here for {0} (forced)</TimedResearch.FloatMenu.Label>
+  <TimedResearch.FloatMenu.CannotResearch>{0} cannot do research</TimedResearch.FloatMenu.CannotResearch>
+  <TimedResearch.FloatMenu.NoProject>no research project selected</TimedResearch.FloatMenu.NoProject>
+  <TimedResearch.FloatMenu.BenchCannotResearch>this bench cannot research the current project</TimedResearch.FloatMenu.BenchCannotResearch>
+  <TimedResearch.FloatMenu.Unreachable>cannot reach or reserve the bench</TimedResearch.FloatMenu.Unreachable>
+
+  <!-- Human-readable duration. OneHour for exactly 1 hour; Hours ("{0} hours") for everything else,
+       including fractional values like "1.5 hours". -->
+  <TimedResearch.Duration.OneHour>1 hour</TimedResearch.Duration.OneHour>
+  <TimedResearch.Duration.Hours>{0} hours</TimedResearch.Duration.Hours>
+
+  <!-- Mod settings screen. -->
+  <TimedResearch.Settings.Category>Timed Research</TimedResearch.Settings.Category>
+  <TimedResearch.Settings.DurationLine>Order duration: {0}   ({1} ticks)</TimedResearch.Settings.DurationLine>
+  <TimedResearch.Settings.DurationDesc>A colonist told to "research here" stops after this many ticks of actual research work and returns to normal priorities. 2500 ticks = 1 in-game hour on 1.5/1.6.</TimedResearch.Settings.DurationDesc>
+
+</LanguageData>

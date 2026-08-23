@@ -28,14 +28,14 @@ namespace TimedResearch
             if (pawn == null || pawn.Drafted)
                 yield break;
 
-            string label = "Research here for "
-                           + TimedResearchSettings.DurationLabel(TimedResearchMod.Settings.DurationTicks)
-                           + " (forced)";
+            string label = "TimedResearch.FloatMenu.Label".Translate(
+                TimedResearchSettings.DurationLabel(TimedResearchMod.Settings.DurationTicks));
 
             // Capability: the pawn must be able to do research work at all.
             if (pawn.WorkTypeIsDisabled(WorkTypeDefOf.Research))
             {
-                yield return new FloatMenuOption(label + ": " + pawn.LabelShort + " cannot do research", null);
+                yield return new FloatMenuOption(
+                    label + ": " + "TimedResearch.FloatMenu.CannotResearch".Translate(pawn.LabelShort), null);
                 yield break;
             }
 
@@ -43,7 +43,8 @@ namespace TimedResearch
             ResearchProjectDef project = Find.ResearchManager.GetProject();
             if (project == null)
             {
-                yield return new FloatMenuOption(label + ": no research project selected", null);
+                yield return new FloatMenuOption(
+                    label + ": " + "TimedResearch.FloatMenu.NoProject".Translate(), null);
                 yield break;
             }
 
@@ -51,14 +52,16 @@ namespace TimedResearch
             // power) - the same gate vanilla's WorkGiver_Researcher applies.
             if (!project.CanBeResearchedAt(bench, false))
             {
-                yield return new FloatMenuOption(label + ": this bench cannot research the current project", null);
+                yield return new FloatMenuOption(
+                    label + ": " + "TimedResearch.FloatMenu.BenchCannotResearch".Translate(), null);
                 yield break;
             }
 
             // Reachable and reservable, mirroring the vanilla work check.
             if (!pawn.CanReserveAndReach(bench, PathEndMode.InteractionCell, Danger.Some))
             {
-                yield return new FloatMenuOption(label + ": cannot reach or reserve the bench", null);
+                yield return new FloatMenuOption(
+                    label + ": " + "TimedResearch.FloatMenu.Unreachable".Translate(), null);
                 yield break;
             }
 
